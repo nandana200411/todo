@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* Background */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #00AEEF, #0072FF);
+}
+
+/* Center box */
+.login-box {
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 320px;
+}
+
+/* Title */
+.login-box h2 {
+    margin: 0;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Input fields */
+.login-box input[type="email"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 20px;
+    background: #f1f1f1;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Options: remember + forgot */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.options a {
+    text-decoration: none;
+    color: #0072FF;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    background: linear-gradient(to right, #0072FF, #00AEEF);
+    border: none;
+    padding: 12px;
+    color: white;
+    font-size: 15px;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Signup text */
+.signup-text {
+    font-size: 13px;
+    margin-top: 20px;
+    color: #666;
+}
+
+.signup-text a {
+    color: #0072FF;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+</style>
+<body>
+    <div class="container">
+        <div class="login-box">
+              <h2>LOGIN</h2>
+
+            <form action="" method="post">
+            {% csrf_token %}
+                <input type="email" placeholder="Email address" name="username" id="username" required>
+                <input type="password" placeholder="Password" name="password" id="password" required>
+
+                <div class="options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn">LOGIN</button>
+
+                <p class="signup-text">
+                    Don’t have an account? <a href="{% url 'signup' %}">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
