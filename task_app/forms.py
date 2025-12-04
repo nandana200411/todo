@@ -10,4 +10,6 @@ class TaskForm(forms.ModelForm):
 
         fields = ["taskname","priority"]
 
+        
+
 
